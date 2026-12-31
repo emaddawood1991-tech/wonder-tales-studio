@@ -6,6 +6,7 @@ import { CONTROLS, pagePrompt, type Controls } from "./prompts.ts";
 import { readImageFile, shrink } from "./images.ts";
 import { image } from "../book/model.ts";
 import type { Page, Project } from "../book/types.ts";
+import { AI_ENABLED } from "../flags.ts";
 import { requestImage, useConnections } from "@/components/connections";
 
 type Update = (change: (p: Project) => Project, tag?: string) => void;
@@ -66,11 +67,11 @@ export function PageArt({ project, index, update }: { project: Project; index: n
           ))}
         </div>
       </details>
-      <button className="btn btn-primary" disabled={busy || !connections.image || !project.consent.processing}
+      {AI_ENABLED && <button className="btn btn-primary" disabled={busy || !connections.image || !project.consent.processing}
         onClick={() => run(() => illustrate(project, index, controls))}>
         {busy ? "Drawing…" : page.elements.some((e) => e.type === "image") ? "Regenerate picture" : "Generate picture"}
-      </button>
-      {!connections.image && <p className="text-sm"><Link className="link" href="/connections">Connect an image provider</Link> to generate, or upload your own.</p>}
+      </button>}
+      {AI_ENABLED && !connections.image && <p className="text-sm"><Link className="link" href="/connections">Connect an image provider</Link> to generate, or upload your own.</p>}
       {connections.image && !project.consent.processing && <p className="text-sm">Agree to AI processing in <Link className="link" href={`/characters?id=${project.id}`}>Character Studio</Link> first.</p>}
       <label className="field">Upload or replace picture
         <input className="input" type="file" accept="image/jpeg,image/png,image/webp"

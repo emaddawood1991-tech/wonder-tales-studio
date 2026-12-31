@@ -29,6 +29,8 @@ Checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build && npm r
 
 ## Connecting AI
 
+AI and photo upload are **off by default**. Set `NEXT_PUBLIC_ENABLE_AI=true` (for local use, in `.env.local`) and rebuild.
+
 Open **AI Connections**, paste a key and press **Test connection**. The app lists the models your key can use; pick one for stories and one for pictures. Keys are held in memory only, so reload means re-entering them. Claude writes stories but does not draw.
 
 A story is 4 text requests. A character sheet or a page picture is 1 image request each. Prices are set by your provider; set a spending limit there.
@@ -37,9 +39,12 @@ A story is 4 text requests. A character sheet or a page picture is 1 image reque
 
 1. Import the repository in Vercel (framework: Next.js, no build changes).
 2. Set `NEXT_PUBLIC_CONTACT_EMAIL` (see `.env.example`).
-3. Deploy, then test a connection and one picture with your own key.
+3. Leave `NEXT_PUBLIC_ENABLE_AI` unset unless you have reviewed your privacy duties for children's details and photographs.
+4. Deploy. With AI on, test a connection and one picture with your own key.
 
 Generation routes allow up to 300 seconds. No database or server secrets are needed. Anyone who can reach the site can use the proxy with their own key; consider Vercel Firewall rate limiting on `/api/*`.
+
+The footer is adapted from [doodle-crew-footer](https://21st.dev/@kedhareswer/components/doodle-crew-footer) by Kedhareswer Naidu (@kedhareswer), MIT: see `components/ui/doodle/LICENSE`.
 
 ## Troubleshooting
 

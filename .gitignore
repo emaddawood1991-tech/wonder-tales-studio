@@ -45,3 +45,8 @@ next-env.d.ts
 /playwright-report/
 /compliance-evidence/*.png
 /compliance-evidence/audit.*
+/compliance-evidence/legal-review-brief.md
+.claude-flow/
+/compliance-evidence/auditor/
+.vercel
+.env*

@@ -22,7 +22,7 @@ export default function Explore() {
           <h1>A book with your child in it, made at your kitchen table.</h1>
           <p className="mt-4 max-w-xl text-lg">Pick one of 25 original adventures, add your child&apos;s name, edit every line and take home a printable 8 × 8 inch PDF. The sample stories work without any AI account.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/create" className="btn btn-primary">Create a book</Link>
+            <Link href="/create" className="btn btn-sun">Create a book</Link>
             <Link href="/create?template=own" className="btn">Create your own story</Link>
           </div>
         </div>

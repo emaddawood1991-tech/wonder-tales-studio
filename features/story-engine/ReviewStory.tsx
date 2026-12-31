@@ -6,6 +6,8 @@ import { writeStory, translatePrompt, parseDraft, type Draft } from "./pipeline.
 import { sampleStory, storyPageCount, buildPages, text } from "../book/model.ts";
 import { LANGUAGES, type Page, type Project } from "../book/types.ts";
 import { proseFlags } from "../humanizer/rules.ts";
+import { AI_ENABLED } from "../flags.ts";
+import { AiOff } from "@/components/AiOff";
 import { requestText, useConnections } from "@/components/connections";
 
 type Update = (change: (p: Project) => Project, tag?: string) => void;
@@ -67,17 +69,18 @@ export function ReviewStory({ project, update }: { project: Project; update: Upd
       <section className="card grid gap-3">
         <h3>Write the story</h3>
         <div className="flex flex-wrap gap-2">
-          <button className="btn btn-primary" disabled={!!stage || !connections.text || !project.consent.processing}
+          {AI_ENABLED && <button className="btn btn-primary" disabled={!!stage || !connections.text || !project.consent.processing}
             onClick={() => generate(() => writeStory(project, requestText, setStage))}>
             {stage ? "Working…" : "Write with AI"}
-          </button>
+          </button>}
           <button className="btn" disabled={!canSample || !!stage}
             onClick={() => { if (replaceOk()) { update((p) => ({ ...p, lang: "en" })); apply({ title: project.title, pages: sampleStory(project) }); } }}>
             Use the sample story (no key needed)
           </button>
         </div>
         {!canSample && <p className="text-sm">The written sample stories are in English, for 12-page books made from a library adventure. Other books need an AI provider or your own words below.</p>}
-        {!connections.text && <p className="text-sm"><Link className="link" href="/connections">Connect a text provider</Link> to write a new story ({storyPageCount(project.interiorPages)} story pages).</p>}
+        {!AI_ENABLED && <AiOff what="AI story writing and translation" />}
+        {AI_ENABLED && !connections.text && <p className="text-sm"><Link className="link" href="/connections">Connect a text provider</Link> to write a new story ({storyPageCount(project.interiorPages)} story pages).</p>}
         {connections.text && !project.consent.processing && (
           <label className="flex gap-3 text-sm">
             <input type="checkbox" className="h-5 w-5 shrink-0" checked={false}

@@ -9,6 +9,8 @@ import { illustrate, placeArtwork } from "../illustration-engine/PageArt";
 import { STYLES } from "../illustration-engine/prompts.ts";
 import { buildPages, interiorOf } from "../book/model.ts";
 import { hasArtwork } from "../pdf-export/render.ts";
+import { AI_ENABLED } from "../flags.ts";
+import { AiOff } from "@/components/AiOff";
 import { LANGUAGES, PAGE_COUNTS, type Project } from "../book/types.ts";
 import { useConnections } from "@/components/connections";
 import { PageCanvas } from "@/components/shared";
@@ -114,10 +116,11 @@ function Illustrations({ project, update }: { project: Project; update: Update }
     <div className="grid gap-4">
       <section className="card grid gap-3">
         <p>{targets.length - missing.length} of {targets.length} pictures are in place. Pages without one print with a plain code-drawn backdrop.</p>
-        <button className="btn btn-primary justify-self-start" disabled={!!progress || !missing.length || !connections.image || !project.consent.processing} onClick={all}>
+        {!AI_ENABLED && <AiOff what="AI illustration" />}
+        {AI_ENABLED && <button className="btn btn-primary justify-self-start" disabled={!!progress || !missing.length || !connections.image || !project.consent.processing} onClick={all}>
           Generate {missing.length} missing {missing.length === 1 ? "picture" : "pictures"}
-        </button>
-        {!connections.image && <p className="text-sm"><Link className="link" href="/connections">Connect an image provider</Link>, or upload your own pictures in the editor.</p>}
+        </button>}
+        {AI_ENABLED && !connections.image && <p className="text-sm"><Link className="link" href="/connections">Connect an image provider</Link>, or upload your own pictures in the editor.</p>}
         {connections.image && !project.consent.processing && <p className="text-sm">Tick the processing agreement in step 3 first.</p>}
         <p role="status" className={progress ? "note" : "sr-only"}>{progress}</p>
         {error && <p role="alert" className="error">{error}</p>}

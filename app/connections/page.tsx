@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { AiOff } from "@/components/AiOff";
+import { AI_ENABLED } from "@/features/flags";
 import { connect, disconnect, setConnections, useConnections } from "@/components/connections";
 import { PROVIDERS, type Capability, type ProviderId } from "@/providers/shared";
 
@@ -47,6 +49,11 @@ function Provider({ id }: { id: ProviderId }) {
 }
 
 export default function ConnectionsPage() {
+  if (!AI_ENABLED) return <div className="wrap py-10"><h1 className="mb-4">AI Connections</h1><AiOff what="Connecting an AI account" /></div>;
+  return <ConnectionsForm />;
+}
+
+function ConnectionsForm() {
   const connections = useConnections();
   const chooser = (capability: Capability) => {
     const options = (Object.keys(connections.models) as ProviderId[]).flatMap((p) => connections.models[p]![capability].map((m) => ({ p, m })));

@@ -4,6 +4,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Project } from "../book/types.ts";
+import { AI_ENABLED } from "../flags.ts";
+import { AiOff } from "@/components/AiOff";
 import { sheetPrompt } from "../illustration-engine/prompts.ts";
 import { readImageFile, shrink } from "../illustration-engine/images.ts";
 import { requestImage, useConnections } from "@/components/connections";
@@ -15,7 +17,11 @@ const FIELDS = [
   ["age", "Age appearance"], ["clothing", "Clothing"], ["accessories", "Accessories"], ["proportions", "Body proportions"], ["expressions", "Expressions"],
 ] as const;
 
-export function CharacterStudio({ project, update }: { project: Project; update: Update }) {
+export function CharacterStudio(props: { project: Project; update: Update }) {
+  return AI_ENABLED ? <Studio {...props} /> : <AiOff what="Reference photo upload and character drawing" />;
+}
+
+function Studio({ project, update }: { project: Project; update: Update }) {
   const connections = useConnections();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");

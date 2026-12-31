@@ -177,7 +177,7 @@ test("AI flow: connect, write, draw and translate (provider replies are faked in
   await expect(page.getByText(/^Connected\./)).toBeVisible();
 
   // Client-side navigation keeps the in-memory key.
-  await page.getByRole("link", { name: "Create a Book" }).click();
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Create a Book" }).click();
   await page.getByRole("button", { name: "Personalise this book" }).click();
   await page.getByRole("button", { name: "3. Photographs" }).click();
   await page.getByRole("checkbox", { name: /sent to the AI provider/ }).check();

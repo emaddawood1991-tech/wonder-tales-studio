@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { ProviderError } from "./shared.ts";
+import { AI_ENABLED } from "../features/flags.ts";
 
 export const providerId = z.enum(["openai", "gemini", "anthropic"]);
 // The model name goes into an upstream URL, so path characters are refused.
@@ -14,6 +15,7 @@ const MAX_BODY = 4_400_000;
  */
 export async function handle<T>(request: Request, schema: z.ZodType<T>, run: (input: T, key: string) => Promise<unknown>): Promise<Response> {
   const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
+  if (!AI_ENABLED) return json({ error: "AI features are switched off on this site." }, 403);
   try {
     const origin = request.headers.get("origin");
     const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");

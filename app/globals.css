@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #f8f3e8;
-  --color-cream: #fffcf4;
-  --color-midnight: #241a3f;
-  --color-plum: #4a3b73;
-  --color-gold: #c9a45c;
-  --color-bronze: #735319;
-  --color-sage: #cfdcc8;
+  --color-ivory: #efe8ff;
+  --color-cream: #fffdf6;
+  --color-midnight: #2b1463;
+  --color-plum: #5a35a8;
+  --color-gold: #ffc933;
+  --color-bronze: #6a2fc4;
+  --color-sage: #ffe59a;
   --color-moss: #3f5c3a;
-  --color-rule: #d9cfb8;
+  --color-rule: #d6c8f7;
   --font-display: "Fraunces", "Noto Naskh Arabic", Georgia, serif;
   --font-sans: "Nunito", "Noto Naskh Arabic", system-ui, sans-serif;
 }
 
-body { background: var(--color-ivory); color: var(--color-midnight); font-family: var(--font-sans); }
+html { background: linear-gradient(180deg, #d9c8ff 0%, #efe3ff 35%, #ffe3f1 68%, #ffedb8 100%) fixed; }
+body { color: var(--color-midnight); font-family: var(--font-sans); }
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; }
 h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 600; }
 h2 { font-size: 1.6rem; font-weight: 600; }
@@ -28,6 +29,7 @@ h3 { font-size: 1.15rem; font-weight: 600; }
   .btn:disabled { opacity: .5; cursor: not-allowed; }
   .btn-primary { background: var(--color-midnight); color: var(--color-cream); }
   .btn-primary:hover:not(:disabled) { background: var(--color-plum); }
+  .btn-sun { background: var(--color-gold); border-color: var(--color-midnight); box-shadow: 0 4px 0 var(--color-midnight); }
   .btn-small { min-height: 2.25rem; padding: .2rem .75rem; font-size: .85rem; }
   .card { background: var(--color-cream); border: 1px solid var(--color-rule); border-radius: 1rem; padding: 1.25rem; }
   .field { display: grid; gap: .3rem; font-weight: 700; font-size: .9rem; }
@@ -40,6 +42,24 @@ h3 { font-size: 1.15rem; font-weight: 600; }
   .prose-page ul { list-style: disc; padding-inline-start: 1.4rem; }
 }
 
+:focus-visible:where(header *) { outline-color: var(--color-gold); }
+
+/* The story sky: transform and opacity only, behind everything, and pausable. */
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.sky svg { position: absolute; }
+.sky-moon { right: 6%; top: 14%; width: clamp(4rem, 9vw, 8rem); fill: #ffc933; animation: sky-bob 9s ease-in-out infinite; }
+.sky-cloud { left: 0; fill: #fff; animation: sky-drift linear infinite; }
+.sky-star { fill: #8b5cf6; animation: sky-twinkle 4.5s ease-in-out infinite; }
+.sky-star.is-gold { fill: #f5ab00; }
+.sky-shoot { position: absolute; top: 12%; left: -10%; width: 7rem; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, #f5ab00); opacity: 0; animation: sky-shoot 13s ease-in infinite; }
+.motion-toggle { position: fixed; bottom: .75rem; left: .75rem; z-index: 40; min-height: 2.25rem; padding: .25rem .8rem; border-radius: 999px; border: 2px solid var(--color-midnight); background: var(--color-gold); font-weight: 700; font-size: .8rem; cursor: pointer; }
+html[data-still="1"] .sky * { animation-play-state: paused !important; }
+@keyframes sky-drift { from { transform: translateX(-22rem); } to { transform: translateX(105vw); } }
+@keyframes sky-twinkle { 0%, 100% { opacity: .25; transform: scale(.7) rotate(0deg); } 50% { opacity: .6; transform: scale(1.15) rotate(25deg); } }
+@keyframes sky-bob { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(1rem) rotate(4deg); } }
+@keyframes sky-shoot { 0%, 82% { opacity: 0; transform: translate(0, 0) rotate(18deg); } 86% { opacity: 1; } 96%, 100% { opacity: 0; transform: translate(80vw, 26vw) rotate(18deg); } }
+
 @media (prefers-reduced-motion: reduce) {
+  .motion-toggle { display: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

@@ -5,25 +5,25 @@
   {
    "name": "GDPR / UK GDPR",
    "applies": "unclear - legal review",
-   "reason": "Children's details and photographs, worldwide audience, operator location unconfirmed",
+   "reason": "Worldwide audience, operator location unconfirmed. AI-off: book and child data stay in the browser; the host processes visitors' connection data.",
    "verified": "not verified"
   },
   {
    "name": "COPPA (US)",
    "applies": "unclear - legal review",
-   "reason": "Children's details and photographs, worldwide audience, operator location unconfirmed",
+   "reason": "App is stated to be for adults and collects no child data server-side in the AI-off build; whether the design is child-directed is a legal question.",
    "verified": "not verified"
   },
   {
    "name": "UAE PDPL",
    "applies": "unclear - legal review",
-   "reason": "Children's details and photographs, worldwide audience, operator location unconfirmed",
+   "reason": "Operator location unconfirmed. AI-off: no child data or photograph is collected by the operator.",
    "verified": "not verified"
   },
   {
    "name": "EU AI Act transparency",
    "applies": "unclear - legal review",
-   "reason": "Children's details and photographs, worldwide audience, operator location unconfirmed",
+   "reason": "No AI feature is offered in the AI-off build. Scope: AI-off build only. Turning AI on makes this blocking again.",
    "verified": "not verified"
   }
  ],
@@ -31,121 +31,146 @@
   {
    "id": 1,
    "result": "MANUAL REVIEW REQUIRED",
-   "summary": "Privacy page matches the data flows and shows a contact; legal review outstanding.",
-   "evidence": "audit.mjs rerun: no placeholder or missing-contact findings",
-   "blocking": false,
-   "refs": [
-    "F-01"
-   ]
+   "summary": "Privacy page is linked from all 10 routes and matches the observed AI-off behaviour, including a hosting section. Not reviewed by a lawyer. Wording gap in F-06.",
+   "evidence": "compliance-evidence/auditor/walk.mjs on http://localhost:3414, 31 Dec 2026; app/privacy/page.tsx",
+   "blocking": false
   },
   {
    "id": 2,
    "result": "MANUAL REVIEW REQUIRED",
-   "summary": "Draft terms exist; need legal review.",
-   "evidence": "app/terms/page.tsx",
+   "summary": "Draft terms exist and are linked from all 10 routes; not reviewed by a lawyer.",
+   "evidence": "app/terms/page.tsx; compliance-evidence/auditor/walk.mjs on http://localhost:3414, 31 Dec 2026",
    "blocking": false
   },
   {
    "id": 3,
    "result": "NOT APPLICABLE",
-   "summary": "Nothing is sold: no payments, subscriptions or orders.",
+   "summary": "Nothing is sold: no payments, subscriptions or orders in code or UI.",
    "evidence": "",
    "blocking": false
   },
   {
    "id": 4,
    "result": "NOT APPLICABLE",
-   "summary": "No cookies, analytics or trackers; only IndexedDB and a service worker cache needed for the app.",
-   "evidence": "e2e test asserts no cookies or web storage hold keys; audit found no trackers",
+   "summary": "No cookies, analytics or trackers. The only web storage is the 'Pause motion' choice, written on the visitor's click and disclosed in the privacy page; IndexedDB and the service worker cache provide the requested app.",
+   "evidence": "compliance-evidence/auditor/walk.mjs on http://localhost:3414, 31 Dec 2026: cookies 0, storage empty until Pause motion",
    "blocking": false
   },
   {
    "id": 5,
    "result": "NOT APPLICABLE",
-   "summary": "No non-essential storage or trackers to consent to.",
-   "evidence": "",
+   "summary": "No non-essential storage or tracker to consent to.",
+   "evidence": "compliance-evidence/auditor/walk.mjs on http://localhost:3414, 31 Dec 2026: cookies 0, no external origins",
    "blocking": false
   },
   {
    "id": 6,
    "result": "NOT APPLICABLE",
-   "summary": "No marketing forms or email collection.",
+   "summary": "No marketing forms, sign-up, email collection or messaging.",
    "evidence": "",
    "blocking": false
   },
   {
    "id": 7,
    "result": "PASS",
-   "summary": "Books and photographs are local; delete book, remove photographs and delete all work.",
-   "evidence": "tests/e2e/workflow.spec.ts deletes all data and finds no books; app/settings/page.tsx",
+   "summary": "No accounts or server copies; delete-all empties the local library.",
+   "evidence": "compliance-evidence/auditor/walk.mjs on http://localhost:3414, 31 Dec 2026: after 'Delete all my data', /books shows 'No books yet.'; app/settings/page.tsx",
    "blocking": false
   },
   {
    "id": 8,
    "result": "PASS",
-   "summary": "Server stores nothing; keys memory-only.",
-   "evidence": "providers/api.ts, components/connections.ts; e2e asserts no key in storage",
+   "summary": "In the AI-off flow nothing entered was transmitted: no non-GET request, no external origin, and the test child name appeared in no request.",
+   "evidence": "compliance-evidence/auditor/walk.mjs on http://localhost:3414, 31 Dec 2026; compliance-evidence/auditor/keyboard.mjs (editor picture upload: no network send)",
    "blocking": false
   },
   {
    "id": 9,
    "result": "MANUAL REVIEW REQUIRED",
-   "summary": "OpenAI, Google, Anthropic (user's key) and Vercel; disclosed in privacy page. Transfers of children's photographs need legal review.",
-   "evidence": "app/privacy/page.tsx",
-   "blocking": true
+   "summary": "AI-off: the only third party seen is the host (Vercel, not yet deployed). No browser request left the origin and the three API routes answer 403. The earlier blocking concern (children's photographs sent to AI providers) does not arise in this build. Hosting terms and transfer wording are unreviewed. Scope: AI-off build only. Turning AI on makes this blocking again.",
+   "evidence": "compliance-evidence/auditor/walk.mjs on http://localhost:3414, 31 Dec 2026; curl POST /api/models, /api/generate/text, /api/generate/image: 403; providers/api.ts AI_ENABLED guard",
+   "blocking": false
   },
   {
    "id": 10,
-   "result": "PASS",
-   "summary": "Operator name and contact email shown; no legal entity or address confirmed, and nothing is sold.",
-   "evidence": "audit.mjs rerun: no placeholder or missing-contact findings",
-   "blocking": false,
-   "refs": [
-    "F-01"
-   ]
+   "result": "MANUAL REVIEW REQUIRED",
+   "summary": "Operator name 'Dawoud Labs' and a contact email show on the local build. No legal entity or postal address is confirmed; whether a free service needs them depends on the operator's location.",
+   "evidence": "compliance-evidence/auditor/walk.mjs on http://localhost:3414, 31 Dec 2026: no [REQUIRED] placeholder; screenshots in compliance-evidence/auditor/",
+   "blocking": false
   },
   {
    "id": 11,
    "result": "PASS",
-   "summary": "Free app; user pays their AI provider and is told so; no prices quoted.",
-   "evidence": "app/connections/page.tsx",
+   "summary": "Free app with no prices, fees or paid tier shown in the AI-off build.",
+   "evidence": "compliance-evidence/auditor/walk.mjs on http://localhost:3414, 31 Dec 2026; app/page.tsx",
    "blocking": false
   },
   {
    "id": 12,
    "result": "NOT APPLICABLE",
-   "summary": "No pricing, subscriptions, urgency or upsells.",
+   "summary": "No pricing, subscriptions, urgency, upsells or pre-ticked consent.",
    "evidence": "",
    "blocking": false
   },
   {
    "id": 13,
-   "result": "PASS",
-   "summary": "No testimonials or certifications; limits stated (no printer compliance, imperfect consistency).",
-   "evidence": "README.md, ExportPanel.tsx, CharacterStudio.tsx",
-   "blocking": false
+   "result": "LOW",
+   "summary": "No testimonials, ratings or certifications. One status claim is unsupported (F-07).",
+   "evidence": "components/AiOff.tsx:4; features/pdf-export/ExportPanel.tsx states limits",
+   "blocking": false,
+   "refs": [
+    "F-07"
+   ]
   },
   {
    "id": 14,
    "result": "MANUAL REVIEW REQUIRED",
-   "summary": "Automated axe checks on 8 pages show no remaining violations; phone reflow tested. No screen-reader or full keyboard pass; exported PDFs are images and not accessible.",
-   "evidence": "compliance-evidence/audit.md; e2e phone test",
+   "summary": "No axe violations on 10 routes, no overflow at 320 px, main task completes with Tab and Enter only, visible focus, footer characters work by keyboard, reduced motion and the pause button stop all motion. No screen-reader, 200% zoom or full manual contrast pass; exported PDFs are images.",
+   "evidence": "compliance-evidence/audit.md; compliance-evidence/auditor/{walk,motion,keyboard,contrast}.mjs",
    "blocking": false
   },
   {
    "id": 15,
    "result": "MANUAL REVIEW REQUIRED",
-   "summary": "Children's data and photographs: COPPA, GDPR/UK GDPR, UAE PDPL applicability needs a lawyer and the operator's location.",
-   "evidence": "not verified",
-   "blocking": true
+   "summary": "Children's privacy laws: not blocking for this AI-off build because the operator receives no child detail or photograph (observed). This is a technical assessment, not a legal conclusion; no lawyer has reviewed it. Scope: AI-off build only. Turning AI on makes this blocking again.",
+   "evidence": "compliance-evidence/auditor/walk.mjs on http://localhost:3414, 31 Dec 2026",
+   "blocking": false
   }
  ],
  "additional": [
   {
    "key": "security-headers",
    "result": "MANUAL REVIEW REQUIRED",
-   "summary": "Present on the local production server; recheck on the deployed URL.",
-   "evidence": "curl -I: CSP, nosniff, Referrer-Policy, Permissions-Policy, HSTS",
+   "summary": "CSP (with 'unsafe-inline'), HSTS, nosniff, Referrer-Policy, Permissions-Policy and frame-ancestors seen on the local server; recheck on the live URL.",
+   "evidence": "curl -D - http://localhost:3414/, /privacy, /api/models, 404; next.config.ts",
+   "blocking": false
+  },
+  {
+   "key": "secrets",
+   "result": "PASS",
+   "summary": "No key patterns in source, client bundle or git history; only .env.example was ever committed. .env.production.local is ignored by git (.gitignore:34) and by the Vercel CLI default list; its content was not read by the auditor.",
+   "evidence": "grep for key patterns (only match: the string 'sk-async-storage-instance' in Next trace files); git log --all; audit.mjs source scan; vercel.com/docs/builds/build-features",
+   "blocking": false
+  },
+  {
+   "key": "dependencies",
+   "result": "PASS",
+   "summary": "No known vulnerabilities in runtime dependencies.",
+   "evidence": "npm audit --omit=dev: found 0 vulnerabilities (31 Dec 2026)",
+   "blocking": false
+  },
+  {
+   "key": "forms",
+   "result": "PASS",
+   "summary": "Fields are labelled; API routes refuse all requests when AI is off and validate input when on; no server-side form handling otherwise.",
+   "evidence": "curl POST: 403; providers/api.ts; npm test 18 passed; audit.mjs no label findings",
+   "blocking": false
+  },
+  {
+   "key": "authentication",
+   "result": "NOT APPLICABLE",
+   "summary": "No accounts, sign-in or per-user server data.",
+   "evidence": "",
    "blocking": false
   },
   {
@@ -156,80 +181,53 @@
    "blocking": false
   },
   {
+   "key": "mobile",
+   "result": "PASS",
+   "summary": "No sideways scrolling at 320 px on 10 routes; small targets are spaced or inline links and axe target-size passed.",
+   "evidence": "compliance-evidence/auditor/walk.mjs on http://localhost:3414, 31 Dec 2026; e2e phone-width test passed",
+   "blocking": false
+  },
+  {
+   "key": "links",
+   "result": "MANUAL REVIEW REQUIRED",
+   "summary": "44 internal links return success. The two GitHub links (source code, run-it-yourself) were not requested; check they open for a signed-out visitor.",
+   "evidence": "compliance-evidence/auditor/walk.mjs on http://localhost:3414, 31 Dec 2026",
+   "blocking": false
+  },
+  {
+   "key": "console",
+   "result": "PASS",
+   "summary": "No console errors or warnings and no failed requests across 10 routes and the book flow.",
+   "evidence": "compliance-evidence/auditor/walk.mjs on http://localhost:3414, 31 Dec 2026",
+   "blocking": false
+  },
+  {
    "key": "unsubscribe",
    "result": "NOT APPLICABLE",
-   "summary": "No email or messaging of any kind.",
+   "summary": "The app sends no email or messages.",
    "evidence": "",
    "blocking": false
   },
   {
    "key": "account-deletion",
    "result": "NOT APPLICABLE",
-   "summary": "There are no accounts; local data deletion is covered in category 7.",
-   "evidence": "",
-   "blocking": false
-  },
-  {
-   "key": "mobile",
-   "result": "PASS",
-   "summary": "No sideways scrolling at 360 px on the main screens.",
-   "evidence": "e2e phone-width test passed",
-   "blocking": false
-  },
-  {
-   "key": "console",
-   "result": "PASS",
-   "summary": "No page errors in browser tests; service worker registers without console errors.",
-   "evidence": "tests/e2e/workflow.spec.ts, 5 passed",
-   "blocking": false
-  },
-  {
-   "key": "tests-build",
-   "result": "PASS",
-   "summary": "Lint, types, unit, build and browser tests pass.",
-   "evidence": "18 unit, 5 browser tests; next build succeeded",
-   "blocking": false
-  },
-  {
-   "key": "links",
-   "result": "MANUAL REVIEW REQUIRED",
-   "summary": "External provider links were not checked.",
+   "summary": "There are no accounts; local deletion is covered in category 7.",
    "evidence": "",
    "blocking": false
   },
   {
    "key": "production-config",
    "result": "MANUAL REVIEW REQUIRED",
-   "summary": "Not deployed; set NEXT_PUBLIC_CONTACT_EMAIL in Vercel.",
-   "evidence": "",
-   "blocking": false
+   "summary": "Not deployed. Vercel environment variables are unverified: NEXT_PUBLIC_ENABLE_AI must be absent (otherwise unreviewed photo and AI transfers go live) and NEXT_PUBLIC_CONTACT_EMAIL must be set (otherwise '[REQUIRED: contact email]' goes live). The local .env file supplying them does not reach Vercel.",
+   "evidence": "components/contact.tsx:4; features/flags.ts:5; no .vercel folder in the project",
+   "blocking": true,
+   "fix": "Set and confirm both in Vercel before the first production build (Production and Preview). Do not use 'vercel deploy --prebuilt' or upload a locally built output: a local build reads .env.production.local, which turns AI on."
   },
   {
-   "key": "secrets",
+   "key": "tests-build",
    "result": "PASS",
-   "summary": "No API keys in source.",
-   "evidence": "grep for OpenAI, Google and Anthropic key patterns outside node_modules and .next: no files",
-   "blocking": false
-  },
-  {
-   "key": "dependencies",
-   "result": "PASS",
-   "summary": "No known vulnerabilities in runtime dependencies.",
-   "evidence": "npm audit --omit=dev: 0 vulnerabilities",
-   "blocking": false
-  },
-  {
-   "key": "forms",
-   "result": "PASS",
-   "summary": "Inputs are labelled, uploads type and size checked, API bodies validated.",
-   "evidence": "tests/api.test.ts; features/illustration-engine/images.ts",
-   "blocking": false
-  },
-  {
-   "key": "authentication",
-   "result": "NOT APPLICABLE",
-   "summary": "No accounts or sign-in.",
-   "evidence": "",
+   "summary": "Lint, type check and unit tests pass; 5 browser tests pass against the served AI-off build, which is newer than every source file. The auditor did not rebuild (instructed); the AI-on browser tests were not run.",
+   "evidence": "npm run lint; tsc --noEmit; npm test 18 passed; AI_OFF=true playwright 5 passed; .next/BUILD_ID 13:49",
    "blocking": false
   }
  ],
@@ -241,7 +239,7 @@
    "evidence": "[REQUIRED: contact email] visible on every page footer, /privacy and /terms",
    "status": "fixed",
    "fix": "Owner chose a contact email; set in .env.production.local",
-   "retest": "audit.mjs rerun after rebuild: only security-headers and consent-banner manual items remain"
+   "retest": "Email shows on the local AI-off build (auditor walkthrough). Vercel value unverified: see production-config."
   },
   {
    "id": "F-02",
@@ -260,44 +258,99 @@
    "status": "fixed",
    "fix": "Visible text plus screen-reader suffix",
    "retest": "audit.mjs rerun: rule no longer reported"
+  },
+  {
+   "id": "F-04",
+   "severity": "HIGH",
+   "status": "open",
+   "title": "Reviewed release is not committed: origin/main would publish AI and photo upload ON",
+   "evidence": "git status: features/flags.ts, components/AiOff.tsx, SiteFooter.tsx, StorySky.tsx, components/ui/ untracked; privacy page, providers/api.ts and others modified. HEAD = origin/main = eab9ca0 has no AI_ENABLED switch and has photo inputs at features/character-studio/CharacterStudio.tsx:82 and :115 (HEAD line numbers). README.md:40 tells the owner to import the repository in Vercel.",
+   "fix": "Before any Git-based Vercel import or deploy, commit and push this exact source (a connected project auto-deploys on push, outside the gate), or deploy the source from this folder with the Vercel CLI after the report allows it. Then re-audit."
+  },
+  {
+   "id": "F-05",
+   "severity": "MEDIUM",
+   "status": "open",
+   "title": "Vendored footer lacks the MIT notice and a visible link back on the site",
+   "evidence": "components/ui/doodle-crew-footer.tsx:3 and components/ui/doodle/{art.tsx,logic.ts,styles.ts}:1 carry a credit comment only. 21st.dev lists the component as MIT (author Kedhareswer Naidu); MIT requires the copyright and permission notice in copies. 21st.dev terms (read 31 Dec 2026) require a clear, visible link back to the component page when redistributing to other websites; the link is only in README.md:46, not in components/SiteFooter.tsx:37-59, which shows '(c) Dawoud Labs - MIT licence'.",
+   "fix": "Add the author's MIT notice beside the vendored files and a visible credit link to https://21st.dev/@kedhareswer/components/doodle-crew-footer on the site."
+  },
+  {
+   "id": "F-06",
+   "severity": "LOW",
+   "status": "open",
+   "title": "'Photo upload is switched off' is broader than the behaviour",
+   "evidence": "app/privacy/page.tsx:20 says AI features and photo upload are off; the editor still accepts a picture (features/illustration-engine/PageArt.tsx:77) and project files with photographs can be opened (app/books/page.tsx:33). Both stay on the device (no network send observed).",
+   "fix": "Say that reference-photograph upload for AI is off and that pictures added in the editor stay on the device."
+  },
+  {
+   "id": "F-07",
+   "severity": "LOW",
+   "status": "open",
+   "title": "Page says a privacy review is pending; none is on record as commissioned",
+   "evidence": "components/AiOff.tsx:4",
+   "fix": "Owner confirms a review is arranged, or reword to 'has not been done'."
+  },
+  {
+   "id": "F-08",
+   "severity": "LOW",
+   "status": "open",
+   "title": "Animated stars pass behind body text",
+   "evidence": "compliance-evidence/auditor/home-320.png; app/globals.css:52-53",
+   "fix": "Keep stars out of the text column or lower their opacity."
+  },
+  {
+   "id": "F-09",
+   "severity": "LOW",
+   "status": "open",
+   "title": "CI and README still describe the AI-on configuration",
+   "evidence": ".github/workflows/ci.yml:12 builds with NEXT_PUBLIC_ENABLE_AI=true, so tests/e2e/ai-off.spec.ts is skipped in CI; README.md:42 says to test a picture with your key after deploying.",
+   "fix": "Add an AI-off CI job and update the deploy steps."
   }
  ],
  "tests": [
   {
+   "name": "audit.mjs",
+   "command": "audit.mjs --url http://localhost:3414 --pages (10 routes) --src .",
+   "result": "12 manual-review items only",
+   "when": "31 Dec 2026"
+  },
+  {
    "name": "unit",
    "command": "npm test",
    "result": "18 passed",
-   "when": "after fix"
+   "when": "31 Dec 2026"
+  },
+  {
+   "name": "lint and types",
+   "command": "npm run lint; npx tsc --noEmit --incremental false",
+   "result": "exit 0",
+   "when": "31 Dec 2026"
   },
   {
    "name": "browser",
-   "command": "npx playwright test",
+   "command": "AI_OFF=true playwright test -c compliance-evidence/auditor/pw.config.mjs -g (AI-off, motion, library, installable, phone)",
    "result": "5 passed",
-   "when": "after fix"
+   "when": "31 Dec 2026"
   },
   {
    "name": "dependencies",
    "command": "npm audit --omit=dev",
    "result": "0 vulnerabilities",
-   "when": "after fix"
-  },
-  {
-   "name": "audit",
-   "command": "audit.mjs --url http://localhost:3411",
-   "result": "2 manual-review items only",
-   "when": "after fix"
+   "when": "31 Dec 2026"
   }
  ],
  "limitations": [
-  "No live call to any AI provider",
-  "AI responses faked in browser tests",
-  "Not deployed",
-  "pre-launch-auditor not run: no release attempted"
+  "Not deployed: live headers, environment variables, HTTPS, Vercel dashboard features and logging not checked",
+  "No .env file was opened by the auditor (deny rule); the audit script's own secret scan covers them and reported nothing",
+  "Build not rerun by the auditor; AI-on behaviour not tested or assessed for release",
+  "GitHub links and repository visibility not checked",
+  "Heuristic contrast check assumes solid or approximate backgrounds"
  ],
  "manualReview": [
-  "Legal review of privacy and terms",
-  "Screen-reader and keyboard pass",
-  "Child-safety review of real AI output",
-  "Printer proof"
+  "Lawyer review of privacy page, terms, children's privacy and jurisdiction (none done; owner has been given no legal conclusion)",
+  "Screen-reader pass and 200% zoom",
+  "Printer proof",
+  "Cover artwork rights rest on the owner's statement"
  ]
 }

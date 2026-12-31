@@ -8,6 +8,8 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_ENABLE_AI: "true"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,4 +23,9 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      # The public site is built with AI off; check that build too.
+      - run: npm run build && npx playwright test ai-off
+        env:
+          NEXT_PUBLIC_ENABLE_AI: "false"
+          AI_OFF: "true"
       - run: npm audit --omit=dev --audit-level=high
