@@ -1,0 +1,303 @@
+{
+ "project": "Wonder Tales Studio",
+ "websiteType": "children's storybook creation web app",
+ "jurisdictions": [
+  {
+   "name": "GDPR / UK GDPR",
+   "applies": "unclear - legal review",
+   "reason": "Children's details and photographs, worldwide audience, operator location unconfirmed",
+   "verified": "not verified"
+  },
+  {
+   "name": "COPPA (US)",
+   "applies": "unclear - legal review",
+   "reason": "Children's details and photographs, worldwide audience, operator location unconfirmed",
+   "verified": "not verified"
+  },
+  {
+   "name": "UAE PDPL",
+   "applies": "unclear - legal review",
+   "reason": "Children's details and photographs, worldwide audience, operator location unconfirmed",
+   "verified": "not verified"
+  },
+  {
+   "name": "EU AI Act transparency",
+   "applies": "unclear - legal review",
+   "reason": "Children's details and photographs, worldwide audience, operator location unconfirmed",
+   "verified": "not verified"
+  }
+ ],
+ "categories": [
+  {
+   "id": 1,
+   "result": "MANUAL REVIEW REQUIRED",
+   "summary": "Privacy page matches the data flows and shows a contact; legal review outstanding.",
+   "evidence": "audit.mjs rerun: no placeholder or missing-contact findings",
+   "blocking": false,
+   "refs": [
+    "F-01"
+   ]
+  },
+  {
+   "id": 2,
+   "result": "MANUAL REVIEW REQUIRED",
+   "summary": "Draft terms exist; need legal review.",
+   "evidence": "app/terms/page.tsx",
+   "blocking": false
+  },
+  {
+   "id": 3,
+   "result": "NOT APPLICABLE",
+   "summary": "Nothing is sold: no payments, subscriptions or orders.",
+   "evidence": "",
+   "blocking": false
+  },
+  {
+   "id": 4,
+   "result": "NOT APPLICABLE",
+   "summary": "No cookies, analytics or trackers; only IndexedDB and a service worker cache needed for the app.",
+   "evidence": "e2e test asserts no cookies or web storage hold keys; audit found no trackers",
+   "blocking": false
+  },
+  {
+   "id": 5,
+   "result": "NOT APPLICABLE",
+   "summary": "No non-essential storage or trackers to consent to.",
+   "evidence": "",
+   "blocking": false
+  },
+  {
+   "id": 6,
+   "result": "NOT APPLICABLE",
+   "summary": "No marketing forms or email collection.",
+   "evidence": "",
+   "blocking": false
+  },
+  {
+   "id": 7,
+   "result": "PASS",
+   "summary": "Books and photographs are local; delete book, remove photographs and delete all work.",
+   "evidence": "tests/e2e/workflow.spec.ts deletes all data and finds no books; app/settings/page.tsx",
+   "blocking": false
+  },
+  {
+   "id": 8,
+   "result": "PASS",
+   "summary": "Server stores nothing; keys memory-only.",
+   "evidence": "providers/api.ts, components/connections.ts; e2e asserts no key in storage",
+   "blocking": false
+  },
+  {
+   "id": 9,
+   "result": "MANUAL REVIEW REQUIRED",
+   "summary": "OpenAI, Google, Anthropic (user's key) and Vercel; disclosed in privacy page. Transfers of children's photographs need legal review.",
+   "evidence": "app/privacy/page.tsx",
+   "blocking": true
+  },
+  {
+   "id": 10,
+   "result": "PASS",
+   "summary": "Operator name and contact email shown; no legal entity or address confirmed, and nothing is sold.",
+   "evidence": "audit.mjs rerun: no placeholder or missing-contact findings",
+   "blocking": false,
+   "refs": [
+    "F-01"
+   ]
+  },
+  {
+   "id": 11,
+   "result": "PASS",
+   "summary": "Free app; user pays their AI provider and is told so; no prices quoted.",
+   "evidence": "app/connections/page.tsx",
+   "blocking": false
+  },
+  {
+   "id": 12,
+   "result": "NOT APPLICABLE",
+   "summary": "No pricing, subscriptions, urgency or upsells.",
+   "evidence": "",
+   "blocking": false
+  },
+  {
+   "id": 13,
+   "result": "PASS",
+   "summary": "No testimonials or certifications; limits stated (no printer compliance, imperfect consistency).",
+   "evidence": "README.md, ExportPanel.tsx, CharacterStudio.tsx",
+   "blocking": false
+  },
+  {
+   "id": 14,
+   "result": "MANUAL REVIEW REQUIRED",
+   "summary": "Automated axe checks on 8 pages show no remaining violations; phone reflow tested. No screen-reader or full keyboard pass; exported PDFs are images and not accessible.",
+   "evidence": "compliance-evidence/audit.md; e2e phone test",
+   "blocking": false
+  },
+  {
+   "id": 15,
+   "result": "MANUAL REVIEW REQUIRED",
+   "summary": "Children's data and photographs: COPPA, GDPR/UK GDPR, UAE PDPL applicability needs a lawyer and the operator's location.",
+   "evidence": "not verified",
+   "blocking": true
+  }
+ ],
+ "additional": [
+  {
+   "key": "security-headers",
+   "result": "MANUAL REVIEW REQUIRED",
+   "summary": "Present on the local production server; recheck on the deployed URL.",
+   "evidence": "curl -I: CSP, nosniff, Referrer-Policy, Permissions-Policy, HSTS",
+   "blocking": false
+  },
+  {
+   "key": "payments",
+   "result": "NOT APPLICABLE",
+   "summary": "The app takes no payments.",
+   "evidence": "",
+   "blocking": false
+  },
+  {
+   "key": "unsubscribe",
+   "result": "NOT APPLICABLE",
+   "summary": "No email or messaging of any kind.",
+   "evidence": "",
+   "blocking": false
+  },
+  {
+   "key": "account-deletion",
+   "result": "NOT APPLICABLE",
+   "summary": "There are no accounts; local data deletion is covered in category 7.",
+   "evidence": "",
+   "blocking": false
+  },
+  {
+   "key": "mobile",
+   "result": "PASS",
+   "summary": "No sideways scrolling at 360 px on the main screens.",
+   "evidence": "e2e phone-width test passed",
+   "blocking": false
+  },
+  {
+   "key": "console",
+   "result": "PASS",
+   "summary": "No page errors in browser tests; service worker registers without console errors.",
+   "evidence": "tests/e2e/workflow.spec.ts, 5 passed",
+   "blocking": false
+  },
+  {
+   "key": "tests-build",
+   "result": "PASS",
+   "summary": "Lint, types, unit, build and browser tests pass.",
+   "evidence": "18 unit, 5 browser tests; next build succeeded",
+   "blocking": false
+  },
+  {
+   "key": "links",
+   "result": "MANUAL REVIEW REQUIRED",
+   "summary": "External provider links were not checked.",
+   "evidence": "",
+   "blocking": false
+  },
+  {
+   "key": "production-config",
+   "result": "MANUAL REVIEW REQUIRED",
+   "summary": "Not deployed; set NEXT_PUBLIC_CONTACT_EMAIL in Vercel.",
+   "evidence": "",
+   "blocking": false
+  },
+  {
+   "key": "secrets",
+   "result": "PASS",
+   "summary": "No API keys in source.",
+   "evidence": "grep for OpenAI, Google and Anthropic key patterns outside node_modules and .next: no files",
+   "blocking": false
+  },
+  {
+   "key": "dependencies",
+   "result": "PASS",
+   "summary": "No known vulnerabilities in runtime dependencies.",
+   "evidence": "npm audit --omit=dev: 0 vulnerabilities",
+   "blocking": false
+  },
+  {
+   "key": "forms",
+   "result": "PASS",
+   "summary": "Inputs are labelled, uploads type and size checked, API bodies validated.",
+   "evidence": "tests/api.test.ts; features/illustration-engine/images.ts",
+   "blocking": false
+  },
+  {
+   "key": "authentication",
+   "result": "NOT APPLICABLE",
+   "summary": "No accounts or sign-in.",
+   "evidence": "",
+   "blocking": false
+  }
+ ],
+ "findings": [
+  {
+   "id": "F-01",
+   "severity": "HIGH",
+   "title": "No contact email for the operator",
+   "evidence": "[REQUIRED: contact email] visible on every page footer, /privacy and /terms",
+   "status": "fixed",
+   "fix": "Owner chose a contact email; set in .env.production.local",
+   "retest": "audit.mjs rerun after rebuild: only security-headers and consent-banner manual items remain"
+  },
+  {
+   "id": "F-02",
+   "severity": "MEDIUM",
+   "title": "Rights to redistribute the cover artwork",
+   "evidence": "public/covers cropped from an image supplied in chat",
+   "status": "fixed",
+   "fix": "Owner confirmed ownership in chat on 31 Dec 2026",
+   "retest": "Owner's statement recorded in README.md"
+  },
+  {
+   "id": "F-03",
+   "severity": "HIGH",
+   "title": "Story buttons' accessible names did not contain their visible text",
+   "evidence": "axe label-content-name-mismatch, 25 nodes on /",
+   "status": "fixed",
+   "fix": "Visible text plus screen-reader suffix",
+   "retest": "audit.mjs rerun: rule no longer reported"
+  }
+ ],
+ "tests": [
+  {
+   "name": "unit",
+   "command": "npm test",
+   "result": "18 passed",
+   "when": "after fix"
+  },
+  {
+   "name": "browser",
+   "command": "npx playwright test",
+   "result": "5 passed",
+   "when": "after fix"
+  },
+  {
+   "name": "dependencies",
+   "command": "npm audit --omit=dev",
+   "result": "0 vulnerabilities",
+   "when": "after fix"
+  },
+  {
+   "name": "audit",
+   "command": "audit.mjs --url http://localhost:3411",
+   "result": "2 manual-review items only",
+   "when": "after fix"
+  }
+ ],
+ "limitations": [
+  "No live call to any AI provider",
+  "AI responses faked in browser tests",
+  "Not deployed",
+  "pre-launch-auditor not run: no release attempted"
+ ],
+ "manualReview": [
+  "Legal review of privacy and terms",
+  "Screen-reader and keyboard pass",
+  "Child-safety review of real AI output",
+  "Printer proof"
+ ]
+}
